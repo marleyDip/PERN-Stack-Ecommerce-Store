@@ -1,0 +1,14 @@
+[core]
+	repositoryformatversion = 0
+	filemode = false
+	bare = false
+	logallrefupdates = true
+	symlinks = false
+	ignorecase = true
+[branch "main"]
+	gk-last-accessed = 2025-12-25T11:41:17.246Z
+	gk-last-modified = 2025-12-06T10:57:52.218Z
+	vscode-merge-base = ECOMMERCE-FRONTEND-TEMPLATE/main
+[remote "ECOMMERCE-FRONTEND-TEMPLATE"]
+	url = https://github.com/ZeeshuCoder/ecommerce-frontend-template
+	fetch = +refs/heads/*:refs/remotes/ECOMMERCE-FRONTEND-TEMPLATE/*
