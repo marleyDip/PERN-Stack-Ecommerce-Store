@@ -44,7 +44,7 @@ jobs:
         run: npm ci --legacy-peer-deps
 
       - name: Run Vitest
-        run: npx vitest run --reporter=verbose
+        run: npm test -- --run
 
   build:
     runs-on: ubuntu-latest
