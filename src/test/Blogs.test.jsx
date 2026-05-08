@@ -126,6 +126,10 @@ describe("Blogs Page", () => {
     });
   });
 
+  /* The loading test intentionally delays the API response with setTimeout. When the test ends, the pending promise resolves and updates state after the assertion — React warns about that.
+
+  The await act(async () => ...) at the end lets the delayed promise resolve cleanly inside React's update cycle — warning gone, test still passes. */
+
   // ================
   // 3. FETCHED BLOGS
   // ================
