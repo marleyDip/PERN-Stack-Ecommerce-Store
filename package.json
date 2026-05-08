@@ -3,19 +3,39 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "description": "An e-commerce web application built with React and Node.js",
+  "author": {
+    "name": "Md Sofian Hasan",
+    "email": "dip.akand9899@gmail.com",
+    "url": "https://marleydip.netlify.app"
+  },
+  "license": "MIT",
+  "keywords": [
+    "ecommerce",
+    "react",
+    "redux",
+    "stripe",
+    "tailwindcss"
+  ],
+  "homepage": "https://deep-store-pern.netlify.app/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marleyDip/PERN-Stack-Ecommerce-Store"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest"
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.8.2",
     "@stripe/react-stripe-js": "^3.8.0",
     "@stripe/stripe-js": "^7.6.1",
     "@tailwindcss/typography": "^0.5.19",
-    "@testing-library/user-event": "^14.6.1",
     "axios": "^1.10.0",
     "lottie-react": "^2.4.1",
     "lucide-react": "^0.525.0",
@@ -32,6 +52,7 @@
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^14.6.1",
     "@types/react": "^19.1.8",
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-react": "^4.6.0",
@@ -41,7 +62,6 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "eslint-plugin-vitest": "^0.5.4",
     "globals": "^16.3.0",
-    "identity-obj-proxy": "^3.0.0",
     "jsdom": "^29.1.1",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",
