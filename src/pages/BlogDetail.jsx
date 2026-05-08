@@ -367,6 +367,7 @@ const BlogDetail = () => {
 
               return (
                 <button
+                  data-testid={`tag-${tag.toLowerCase()}`}
                   key={i}
                   onClick={() =>
                     setSelectedDetailTags((prev) =>

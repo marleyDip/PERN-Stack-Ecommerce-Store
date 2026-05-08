@@ -3,9 +3,9 @@ import { MemoryRouter } from "react-router-dom";
 import { describe, test, expect, vi, beforeEach } from "vitest";
 import RelatedBlogs from "../components/Blogs/RelatedBlogs";
 
-// ---------
+// =========
 // Mock Data
-// ---------
+// =========
 const mockBlogs = [
   {
     id: 1,
@@ -27,9 +27,9 @@ const mockBlogs = [
   },
 ];
 
-// -------------
+// =============
 // Helper render
-// -------------
+// =============
 const renderComponent = (width = 1024) => {
   window.innerWidth = width;
   window.dispatchEvent(new Event("resize"));
@@ -41,18 +41,18 @@ const renderComponent = (width = 1024) => {
   );
 };
 
-// -----------------------------------
+// ===================================
 // Mock scrollTo (important for JSDOM)
-// -----------------------------------
+// ===================================
 beforeEach(() => {
   Element.prototype.scrollTo = vi.fn();
 });
 
-// -----
+// =====
 // TESTS
-// -----
+// =====
 describe("RelatedBlogs Component", () => {
-  // 1. Filter current blog
+  // ===== 1. Filter current blog out =====
   test("does not show current blog", () => {
     renderComponent();
 
@@ -60,14 +60,14 @@ describe("RelatedBlogs Component", () => {
     expect(screen.getByText("Blog Two")).toBeInTheDocument();
   });
 
-  // 2. Renders blogs
+  // ===== 2. Renders blogs =====
   test("renders related blogs", () => {
     renderComponent();
 
     expect(screen.getByText("Blog Two")).toBeInTheDocument();
   });
 
-  // 3. Desktop shows scroll buttons
+  // ===== 3. Desktop shows scroll buttons =====
   test("shows scroll buttons on desktop", () => {
     renderComponent(1200);
 
@@ -75,7 +75,7 @@ describe("RelatedBlogs Component", () => {
     expect(buttons.length).toBeGreaterThanOrEqual(2);
   });
 
-  // 4. Mobile hides scroll buttons logic
+  // ===== 4. Mobile hides scroll buttons logic =====
   test("mobile layout renders without breaking UI", () => {
     renderComponent(500);
 
@@ -84,7 +84,7 @@ describe("RelatedBlogs Component", () => {
     // expect(screen.getByText("Explore Related Content")).toBeInTheDocument();
   });
 
-  // 5. Scroll container exists
+  // ===== 5. Scroll container exists =====
   test("renders horizontal scroll container", () => {
     renderComponent();
 
@@ -93,7 +93,7 @@ describe("RelatedBlogs Component", () => {
     expect(container).toBeTruthy();
   });
 
-  // 6. Scroll event simulation
+  // ===== 6. Scroll event simulation =====
   test("scroll container responds to scroll event", () => {
     renderComponent();
 
@@ -105,7 +105,7 @@ describe("RelatedBlogs Component", () => {
     expect(container.scrollLeft).toBe(100);
   });
 
-  // 7. Image fallback handling
+  // ===== 7. Image fallback handling =====
   test("image exists and handles error event", () => {
     renderComponent();
 
@@ -116,7 +116,7 @@ describe("RelatedBlogs Component", () => {
     expect(img).toBeInTheDocument();
   });
 
-  // 8. Section heading renders correctly
+  // ===== 8. Section heading renders correctly =====
   test("renders section heading correctly", () => {
     renderComponent(500);
 
