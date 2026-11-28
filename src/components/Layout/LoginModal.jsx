@@ -1,16 +1,26 @@
-import { X, Mail, Lock, User, Eye, EyeOff, ChevronRight } from "lucide-react";
+import {
+  ChevronRight,
+  Eye,
+  EyeOff,
+  Lock,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+  User,
+  X,
+} from "lucide-react";
 
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 
-import { toggleAuthPopup } from "../../store/slices/popupSlice";
 import {
   forgotPassword,
   login,
   register,
   resetPassword,
 } from "../../store/slices/authSlice";
+import { toggleAuthPopup } from "../../store/slices/popupSlice";
 
 const LoginModal = () => {
   const dispatch = useDispatch();
@@ -46,6 +56,21 @@ const LoginModal = () => {
     password: "",
     confirmPassword: "",
   });
+
+  // Demo Admin Credentials
+  const ADMIN_DEMO = {
+    email: "dip.akand9899@gmail.com",
+    password: "12341234",
+  };
+
+  // Autofill Admin Credentials
+  const handleAdminDemo = () => {
+    setFormData((prev) => ({
+      ...prev,
+      email: ADMIN_DEMO.email,
+      password: ADMIN_DEMO.password,
+    }));
+  };
 
   // =============
   // Handle Submit
@@ -101,7 +126,7 @@ const LoginModal = () => {
           token,
           password: formData.password,
           confirmPassword: formData.confirmPassword,
-        })
+        }),
       );
       return; // Stop further execution
     }
@@ -173,10 +198,10 @@ const LoginModal = () => {
                 {mode === "reset"
                   ? "Reset Password"
                   : mode === "signup"
-                  ? "Create Account"
-                  : mode === "forgot"
-                  ? "Forgot Password"
-                  : "Welcome Back"}
+                    ? "Create Account"
+                    : mode === "forgot"
+                      ? "Forgot Password"
+                      : "Welcome Back"}
               </h2>
             </div>
 
@@ -336,6 +361,38 @@ const LoginModal = () => {
               </div>
             )}
 
+            {/* Admin Demo Access */}
+            {mode === "signin" && (
+              <button
+                type="button"
+                onClick={handleAdminDemo}
+                disabled={isLoading}
+                className="group relative w-full overflow-hidden rounded-xl border border-emerald-500/30 bg-gradient-to-r from-emerald-500/10 via-teal-500/10 to-cyan-500/10 p-3 transition-all duration-300 hover:border-emerald-500/60 hover:shadow-lg hover:shadow-emerald-500/10 disabled:opacity-50"
+              >
+                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/5 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+
+                <span className="relative flex items-center justify-between">
+                  <span className="flex items-center gap-3">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-500 transition-transform duration-300 group-hover:scale-110">
+                      <ShieldCheck className="h-5 w-5" />
+                    </span>
+
+                    <span className="flex flex-col items-start gap-0.5">
+                      <span className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                        Admin Demo Access
+                        <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                      </span>
+                      <span className="text-xs text-muted-foreground">
+                        Click to autofill admin credentials
+                      </span>
+                    </span>
+                  </span>
+
+                  <ChevronRight className="h-5 w-5 text-emerald-500 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </button>
+            )}
+
             {/* Submit Button */}
             <button
               type="submit"
@@ -353,10 +410,10 @@ const LoginModal = () => {
                     {mode === "reset"
                       ? "Resetting Password..."
                       : mode === "signin"
-                      ? "Signing Up..."
-                      : mode === "forgot"
-                      ? "Requesting for Email..."
-                      : "Signing In..."}
+                        ? "Signing Up..."
+                        : mode === "forgot"
+                          ? "Requesting for Email..."
+                          : "Signing In..."}
                   </span>
                 </>
               ) : mode === "reset" ? (

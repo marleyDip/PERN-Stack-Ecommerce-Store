@@ -1,24 +1,25 @@
 import {
+  Crown,
+  LayoutDashboard,
   Menu,
-  User,
-  ShoppingCart,
-  Sun,
   Moon,
   Search,
-  LayoutDashboard,
+  ShoppingCart,
+  Sun,
+  User,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
 import { useTheme } from "../../contexts/ThemeContext";
 
 import { useDispatch, useSelector } from "react-redux";
+import { DASHBOARD_URL } from "../../config/dashboardUrl";
 import {
   toggleAuthPopup,
   toggleCart,
   toggleSearchBar,
   toggleSidebar,
 } from "../../store/slices/popupSlice";
-import { DASHBOARD_URL } from "../../config/dashboardUrl";
 
 const Navbar = () => {
   const { theme, toggleTheme } = useTheme();
@@ -97,6 +98,7 @@ const Navbar = () => {
                 <Moon className="w-5 h-5 text-foreground" />
               )}
             </button>
+
             {/* Search Icon */}
             <button
               onClick={() => dispatch(toggleSearchBar())}
@@ -104,13 +106,15 @@ const Navbar = () => {
             >
               <Search className="w-5 h-5 text-foreground" />
             </button>
+
             {/* User Profile */}
-            <button
+            {/* <button
               onClick={() => dispatch(toggleAuthPopup())}
               className="p-2 rounded-lg hover:bg-secondary transition-colors"
             >
               <User className="w-5 h-5 text-foreground" />
-            </button>
+            </button> */}
+
             {/* Cart */}
             <button
               onClick={() => dispatch(toggleCart())}
@@ -125,16 +129,142 @@ const Navbar = () => {
             </button>
 
             {/* Admin Dashboard Button */}
-            {isAdmin && (
+            {/* {isAdmin && (
               <a
                 href={DASHBOARD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="p-2 rounded-lg hover:bg-secondary transition-colors"
+                aria-label="Open Dashboard"
               >
                 <LayoutDashboard className="w-5 h-5 text-lime-700 dark:text-lime-400" />
               </a>
-            )}
+            )} */}
+
+            {/* Dashboard Button */}
+            <a
+              href={DASHBOARD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={isAdmin ? "Admin Dashboard" : "User Dashboard"}
+              aria-label={isAdmin ? "Admin Dashboard" : "User Dashboard"}
+              className={`relative p-2 rounded-lg transition-all duration-200 ${
+                isAdmin
+                  ? "bg-lime-500/10 hover:bg-lime-500/20"
+                  : "hover:bg-secondary"
+              }`}
+            >
+              <LayoutDashboard
+                className={`w-5 h-5 ${
+                  isAdmin
+                    ? "text-lime-600 dark:text-lime-400"
+                    : "text-foreground"
+                }`}
+              />
+
+              {isAdmin && (
+                <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-lime-500 ring-2 ring-background" />
+              )}
+            </a>
+
+            {/* Dashboard Button */}
+            {/* <a
+              href={DASHBOARD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={isAdmin ? "Admin Dashboard" : "User Dashboard"}
+              aria-label={isAdmin ? "Admin Dashboard" : "User Dashboard"}
+              className={`relative flex items-center justify-center p-1 rounded-full transition-all duration-200 ${
+                isAdmin
+                  ? "ring-2 ring-lime-500/70 hover:ring-lime-400"
+                  : "rounded-lg hover:bg-secondary"
+              }`}
+            >
+              {isAdmin ? (
+                <img
+                  src={
+                    authUser?.avatar?.url ||
+                    "https://ui-avatars.com/api/?name=Admin&background=84cc16&color=fff"
+                  }
+                  alt="Admin Profile"
+                  className="w-8 h-8 rounded-full object-cover"
+                />
+              ) : (
+                <LayoutDashboard className="w-5 h-5 text-foreground" />
+              )}
+
+              {isAdmin && (
+                <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-lime-500 border-2 border-background" />
+              )}
+            </a> */}
+
+            {/* Premium Dashboard Button */}
+            {/* <a
+              href={DASHBOARD_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              title={isAdmin ? "Admin Dashboard" : "User Dashboard"}
+              aria-label={isAdmin ? "Admin Dashboard" : "User Dashboard"}
+              className={`group relative flex items-center justify-center transition-all duration-300 ${
+                isAdmin
+                  ? "p-[3px] rounded-full bg-gradient-to-br from-lime-300 via-emerald-500 to-teal-600 shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:scale-105"
+                  : "p-2 rounded-xl hover:bg-secondary"
+              }`}
+            >
+              {isAdmin ? (
+                <>
+                  <img
+                    src={authUser?.avatar?.url}
+                    alt="Admin Profile"
+                    className="w-9 h-9 rounded-full object-cover border-2 border-background transition-transform duration-300 group-hover:rotate-3"
+                  />
+
+                  
+                  <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-br from-amber-300 to-yellow-600 border-2 border-background shadow-md">
+                    <Crown className="w-3 h-3 text-white" />
+                  </span>
+                </>
+              ) : (
+                <LayoutDashboard className="w-5 h-5 text-foreground" />
+              )}
+            </a> */}
+
+            {/* Premium User / Admin Profile */}
+            <button
+              onClick={() => dispatch(toggleAuthPopup())}
+              title={isAdmin ? "Admin Profile" : "User Profile"}
+              aria-label={isAdmin ? "Admin Profile" : "User Profile"}
+              className={`group relative flex items-center justify-center rounded-full transition-all duration-300 ${
+                isAdmin
+                  ? "p-[2px] bg-gradient-to-br from-lime-400 via-emerald-500 to-teal-600 shadow-md shadow-emerald-500/20 hover:shadow-emerald-500/40 hover:scale-105"
+                  : "p-[2px] bg-gradient-to-br from-primary/50 to-primary/10 hover:from-primary hover:to-primary/40"
+              }`}
+            >
+              {/* Profile Image */}
+              {authUser?.avatar?.url ? (
+                <img
+                  src={authUser.avatar.url}
+                  alt={authUser?.name || "User"}
+                  className="w-9 h-9 rounded-full object-cover border-2 border-background transition-transform duration-300 group-hover:scale-95 group-hover:rotate-3"
+                />
+              ) : (
+                <span className="w-9 h-9 flex items-center justify-center rounded-full bg-secondary border-2 border-background">
+                  <User className="w-5 h-5 text-foreground" />
+                </span>
+              )}
+
+              {/* Admin Crown */}
+              {isAdmin && (
+                <span className="absolute -top-1.5 -right-1.5 flex items-center justify-center w-5 h-5 rounded-full bg-gradient-to-br from-amber-300 to-yellow-600 border-2 border-background shadow-sm">
+                  <Crown className="w-3 h-3 text-white" />
+                </span>
+              )}
+
+              {/* Online Indicator */}
+              {!isAdmin && authUser && (
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-background" />
+              )}
+            </button>
           </div>
         </div>
       </div>
